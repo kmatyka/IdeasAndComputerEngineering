@@ -366,7 +366,7 @@ Statusy: `do zrobienia` · `w trakcie` · `do weryfikacji` · `zrobione`
 ### E-1 · Woda, oświetlenie i kamera
 - **Osoba:** Filip
 - **Tydzień:** 1 (do 27.12.2026)
-- **Status:** do zrobienia
+- **Status:** w trakcie
 - **Branch:** feature/filip-woda-kamera
 - **Zależności:** D-1 (repo)
 - **Atrapa:** nie dotyczy
