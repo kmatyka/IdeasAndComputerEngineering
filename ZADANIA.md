@@ -110,13 +110,13 @@ Statusy: `do zrobienia` · `w trakcie` · `do weryfikacji` · `zrobione`
 ### A-1 · Model danych planszy i statków
 - **Osoba:** Adi
 - **Tydzień:** 1 (do 27.12.2026)
-- **Status:** do zrobienia
+- **Status:** do weryfikacji
 - **Branch:** feature/adi-model-danych
 - **Zależności:** brak
 - **Atrapa:** nie dotyczy
 - **Zakres:** Klasy `Coord`, `Cell`, `Ship` (długość, pozycje, trafienia, `IsSunk`) i `Board` 10×10. Metoda `TryPlaceShip(ship, start, orientation)` z walidacją (poza planszą, nachodzenie statków). Interfejsy z sekcji „Kontrakty" jako **Draft PR do 22.12** (priorytet, reszta na nich czeka). Testy jednostkowe EditMode.
 - **Gotowe gdy:** Nie da się postawić statku poza planszą ani na innym statku. Testy przechodzą. Interfejsy są dostępne dla reszty zespołu.
-- **PR / data:** —
+- **PR / data:** [#4](https://github.com/kmatyka/IdeasAndComputerEngineering/pull/4) / 19.12.2026
 - **Uwagi z review:** —
 
 ### A-2 · Strzał i wynik
