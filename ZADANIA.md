@@ -116,7 +116,7 @@ Statusy: `do zrobienia` · `w trakcie` · `do weryfikacji` · `zrobione`
 - **Atrapa:** nie dotyczy
 - **Zakres:** Klasy `Coord`, `Cell`, `Ship` (długość, pozycje, trafienia, `IsSunk`) i `Board` 10×10. Metoda `TryPlaceShip(ship, start, orientation)` z walidacją (poza planszą, nachodzenie statków). Interfejsy z sekcji „Kontrakty" jako **Draft PR do 22.12** (priorytet, reszta na nich czeka). Testy jednostkowe EditMode.
 - **Gotowe gdy:** Nie da się postawić statku poza planszą ani na innym statku. Testy przechodzą. Interfejsy są dostępne dla reszty zespołu.
-- **PR / data:** 19.12.2026
+- **PR / data:** [#4](https://github.com/kmatyka/IdeasAndComputerEngineering/pull/4) / 19.12.2026
 - **Uwagi z review:** —
 
 ### A-2 · Strzał i wynik
