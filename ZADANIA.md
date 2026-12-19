@@ -174,7 +174,7 @@ Statusy: `do zrobienia` · `w trakcie` · `do weryfikacji` · `zrobione`
 ### B-1 · Siatka 10×10 i podświetlanie pola
 - **Osoba:** Brajan
 - **Tydzień:** 1 (do 27.12.2026)
-- **Status:** do zrobienia
+- **Status:** w trakcie
 - **Branch:** feature/brajan-siatka
 - **Zależności:** brak
 - **Atrapa:** nie dotyczy (używa własnych współrzędnych, `Coord` dopina po Draft PR Adiego)
