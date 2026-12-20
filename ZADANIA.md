@@ -122,13 +122,13 @@ Statusy: `do zrobienia` · `w trakcie` · `do weryfikacji` · `zrobione`
 ### A-2 · Strzał i wynik
 - **Osoba:** Adi
 - **Tydzień:** 2 (do 03.01.2027)
-- **Status:** do zrobienia
+- **Status:** do weryfikacji
 - **Branch:** feature/adi-strzal
 - **Zależności:** A-1
 - **Atrapa:** nie dotyczy
 - **Zakres:** `Board.Shoot(Coord)` zwracające `ShotResult` (Miss, Hit, Sunk, AlreadyShot). Rozpoznawanie zatopienia statku, `AllShipsSunk`. Udostępnienie widoku planszy dla AI (`IBoardView`: tylko ostrzelane pola, bez położenia nietrafionych statków). Testy.
 - **Gotowe gdy:** Strzał w puste pole daje Miss, w statek Hit, w ostatnie pole statku Sunk, powtórny strzał AlreadyShot. Po zatopieniu wszystkich statków `AllShipsSunk` zwraca true.
-- **PR / data:** —
+- **PR / data:** 20.12.2026
 - **Uwagi z review:** —
 
 ### A-3 · Maszyna stanów gry

@@ -3,16 +3,21 @@ using System.Collections.Generic;
 
 namespace Battleships.Core
 {
-    public sealed class Board : IPlacementBoard
+    public sealed class Board : IBoard
     {
         public const int Size = 10;
         public static IReadOnlyList<int> FleetLengths { get; } =
             Array.AsReadOnly(new[] { 5, 4, 3, 3, 2 });
 
         private readonly Cell[,] cells = new Cell[Size, Size];
+        private readonly List<Ship> ships = new List<Ship>();
+
+        public IBoardView OpponentView { get; }
+        public bool AllShipsSunk => ships.Count > 0 && ships.TrueForAll(ship => ship.IsSunk);
 
         public Board()
         {
+            OpponentView = new HiddenBoardView(this);
             for (int column = 0; column < Size; column++)
                 for (int row = 0; row < Size; row++)
                     cells[column, row] = new Cell();
@@ -22,12 +27,44 @@ namespace Battleships.Core
             position.Column >= 0 && position.Column < Size &&
             position.Row >= 0 && position.Row < Size;
 
-        public CellState GetCellState(Coord position)
+        private Cell GetCell(Coord position)
         {
             if (!Contains(position))
                 throw new ArgumentOutOfRangeException(nameof(position));
 
-            return cells[position.Column, position.Row].State;
+            return cells[position.Column, position.Row];
+        }
+
+        public CellState GetCellState(Coord position) => GetCell(position).State;
+
+        public ShotResult Shoot(Coord target)
+        {
+            Cell cell = GetCell(target);
+            if (cell.WasShot)
+                return ShotResult.AlreadyShot;
+
+            cell.MarkShot();
+            if (cell.Ship == null)
+                return ShotResult.Miss;
+
+            return cell.Ship.IsSunk ? ShotResult.Sunk : ShotResult.Hit;
+        }
+
+        // Give the AI a separate read-only object so it cannot access the full board.
+        private sealed class HiddenBoardView : IBoardView
+        {
+            private readonly Board board;
+
+            public HiddenBoardView(Board board)
+            {
+                this.board = board;
+            }
+
+            public CellState GetCellState(Coord position)
+            {
+                Cell cell = board.GetCell(position);
+                return cell.WasShot ? cell.State : CellState.Unknown;
+            }
         }
 
         public bool TryPlaceShip(Ship ship, Coord start, Orientation orientation)
@@ -58,6 +95,7 @@ namespace Battleships.Core
             }
 
             ship.Place(positions);
+            ships.Add(ship);
             foreach (var position in positions)
                 cells[position.Column, position.Row].Ship = ship;
 
