@@ -366,13 +366,13 @@ Statusy: `do zrobienia` · `w trakcie` · `do weryfikacji` · `zrobione`
 ### E-1 · Woda, oświetlenie i kamera
 - **Osoba:** Filip
 - **Tydzień:** 1 (do 27.12.2026)
-- **Status:** do zrobienia
+- **Status:** do weryfikacji
 - **Branch:** feature/filip-woda-kamera
 - **Zależności:** D-1 (repo)
 - **Atrapa:** nie dotyczy
 - **Zakres:** `Game.unity`: morze (płaszczyzna z materiałem wody lub prostym shaderem), oświetlenie, skybox, kamera nad planszami. Plik `ASSETS.md` z listą użytych zewnętrznych assetów i ich licencjami.
 - **Gotowe gdy:** Scena wygląda jak morze, a kamera dobrze pokazuje obie plansze.
-- **PR / data:** —
+- **PR / data:** [#3](https://github.com/kmatyka/IdeasAndComputerEngineering/pull/3) / 21.12.2026
 - **Uwagi z review:** —
 
 ### E-2 · Modele statków
