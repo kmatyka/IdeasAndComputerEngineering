@@ -244,7 +244,7 @@ Statusy: `do zrobienia` · `w trakcie` · `do weryfikacji` · `zrobione`
 - **Atrapa:** własna prosta atrapa `IBoardView` do testów
 - **Zakres:** `IShotStrategy` i `RandomStrategy` (losuje pole, którego jeszcze nie ostrzelano). Testy na atrapie planszy.
 - **Gotowe gdy:** Strategia nigdy nie strzela dwa razy w to samo pole i potrafi ostrzelać całą planszę.
-- **PR / data:** 24.12.2026
+- **PR / data:** [#32](https://github.com/kmatyka/IdeasAndComputerEngineering/pull/32) / 24.12.2026
 - **Uwagi z review:** —
 
 ### C-2 · Strategia „poluj i dobijaj"
