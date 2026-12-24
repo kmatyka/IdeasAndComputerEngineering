@@ -250,7 +250,7 @@ Statusy: `do zrobienia` · `w trakcie` · `do weryfikacji` · `zrobione`
 ### C-2 · Strategia „poluj i dobijaj"
 - **Osoba:** Matthew
 - **Tydzień:** 2 (do 03.01.2027)
-- **Status:** do zrobienia
+- **Status:** do weryfikacji
 - **Branch:** feature/matthew-hunt-target
 - **Zależności:** C-1, A-2 (widok planszy)
 - **Atrapa:** atrapa `IBoardView` z C-1
