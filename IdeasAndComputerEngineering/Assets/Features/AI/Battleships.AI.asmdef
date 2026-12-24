@@ -1,0 +1,5 @@
+{
+    "name": "Battleships.AI",
+    "references": ["Battleships.Core"],
+    "noEngineReferences": true
+}

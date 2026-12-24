@@ -1,0 +1,6 @@
+{
+    "name": "Battleships.Core.Tests",
+    "references": ["Battleships.Core"],
+    "includePlatforms": ["Editor"],
+    "optionalUnityReferences": ["TestAssemblies"]
+}
