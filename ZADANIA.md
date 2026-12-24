@@ -238,13 +238,13 @@ Statusy: `do zrobienia` · `w trakcie` · `do weryfikacji` · `zrobione`
 ### C-1 · Interfejs strategii i losowy strzelec
 - **Osoba:** Matthew
 - **Tydzień:** 1 (do 27.12.2026)
-- **Status:** do zrobienia
+- **Status:** do weryfikacji
 - **Branch:** feature/matthew-losowy-strzelec
 - **Zależności:** brak (interfejsy z Draft PR Adiego do 22.12)
 - **Atrapa:** własna prosta atrapa `IBoardView` do testów
 - **Zakres:** `IShotStrategy` i `RandomStrategy` (losuje pole, którego jeszcze nie ostrzelano). Testy na atrapie planszy.
 - **Gotowe gdy:** Strategia nigdy nie strzela dwa razy w to samo pole i potrafi ostrzelać całą planszę.
-- **PR / data:** —
+- **PR / data:** 24.12.2026
 - **Uwagi z review:** —
 
 ### C-2 · Strategia „poluj i dobijaj"
