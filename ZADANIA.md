@@ -256,7 +256,7 @@ Statusy: `do zrobienia` · `w trakcie` · `do weryfikacji` · `zrobione`
 - **Atrapa:** atrapa `IBoardView` z C-1
 - **Zakres:** `HuntTargetStrategy`: po trafieniu sprawdza sąsiednie pola, ustala kierunek statku i dobija go do zatopienia, potem wraca do trybu polowania. Testy na przykładowych układach.
 - **Gotowe gdy:** Po trafieniu AI kończy statek w kilku strzałach, a nie rozrzuca strzałów losowo.
-- **PR / data:** —
+- **PR / data:** [#33](https://github.com/kmatyka/IdeasAndComputerEngineering/pull/33) / 24.12.2026
 - **Uwagi z review:** —
 
 ### C-3 · Losowe rozstawienie floty
