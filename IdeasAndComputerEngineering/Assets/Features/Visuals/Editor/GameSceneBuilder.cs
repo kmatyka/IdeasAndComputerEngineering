@@ -4,7 +4,6 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
-using Random = System.Random;
 
 namespace Battleships.Visuals.EditorTools
 {
@@ -19,7 +18,6 @@ namespace Battleships.Visuals.EditorTools
     {
         public const string ScenePath = "Assets/Scenes/Game.unity";
         private const string Root = "Assets/Features/Visuals";
-        private const string NormalMapPath = Root + "/Textures/WaterNormal.png";
         private const string WaterMaterialPath = Root + "/Materials/Water.mat";
         private const string SkyboxMaterialPath = Root + "/Materials/Skybox.mat";
 
@@ -78,8 +76,8 @@ namespace Battleships.Visuals.EditorTools
 
         private static void Build()
         {
-            Texture2D normalMap = EnsureNormalMap();
-            Material water = EnsureWaterMaterial(normalMap);
+            // Tekstura zmarszczek nie jest plikiem – generuje ją WaterSurface (WaterNormalMap).
+            Material water = EnsureWaterMaterial();
             Material skybox = EnsureSkyboxMaterial();
             ReportShaderErrors(water.shader);
 
@@ -149,89 +147,7 @@ namespace Battleships.Visuals.EditorTools
         // Zasoby
         // ------------------------------------------------------------------------
 
-        /// <summary>
-        /// Generuje kafelkowaną (bezszwową) mapę normalnych zmarszczek wody: suma
-        /// fal sinusoidalnych o całkowitych wektorach falowych, dzięki czemu brzegi
-        /// tekstury idealnie do siebie pasują. Własna tekstura – bez licencji zewnętrznych.
-        /// </summary>
-        private static Texture2D EnsureNormalMap()
-        {
-            if (!File.Exists(NormalMapPath))
-            {
-                const int size = 256;
-                const int waveCount = 56;
-                const float strength = 0.035f;
-                var rng = new Random(1337);
-
-                var kx = new float[waveCount];
-                var ky = new float[waveCount];
-                var amp = new float[waveCount];
-                var phase = new float[waveCount];
-                for (int i = 0; i < waveCount; i++)
-                {
-                    int x, y;
-                    do
-                    {
-                        x = rng.Next(-14, 15);
-                        y = rng.Next(-14, 15);
-                    } while (x * x + y * y < 4);
-
-                    kx[i] = x;
-                    ky[i] = y;
-                    float len = Mathf.Sqrt(x * x + y * y);
-                    amp[i] = (float)(0.5 + rng.NextDouble()) / Mathf.Pow(len, 1.6f);
-                    phase[i] = (float)(rng.NextDouble() * Math.PI * 2.0);
-                }
-
-                var pixels = new Color32[size * size];
-                for (int py = 0; py < size; py++)
-                {
-                    for (int px = 0; px < size; px++)
-                    {
-                        float u = px / (float)size;
-                        float v = py / (float)size;
-                        float dx = 0f, dy = 0f;
-                        for (int i = 0; i < waveCount; i++)
-                        {
-                            float a = 2f * Mathf.PI * (kx[i] * u + ky[i] * v) + phase[i];
-                            float c = Mathf.Cos(a) * amp[i] * 2f * Mathf.PI;
-                            dx += c * kx[i];
-                            dy += c * ky[i];
-                        }
-
-                        Vector3 n = new Vector3(-dx * strength, -dy * strength, 1f).normalized;
-                        pixels[py * size + px] = new Color32(
-                            (byte)Mathf.RoundToInt((n.x * 0.5f + 0.5f) * 255f),
-                            (byte)Mathf.RoundToInt((n.y * 0.5f + 0.5f) * 255f),
-                            (byte)Mathf.RoundToInt((n.z * 0.5f + 0.5f) * 255f),
-                            255);
-                    }
-                }
-
-                var tex = new Texture2D(size, size, TextureFormat.RGBA32, false, true);
-                tex.SetPixels32(pixels);
-                tex.Apply();
-                Directory.CreateDirectory(Path.GetDirectoryName(NormalMapPath));
-                File.WriteAllBytes(NormalMapPath, tex.EncodeToPNG());
-                UnityEngine.Object.DestroyImmediate(tex);
-                AssetDatabase.ImportAsset(NormalMapPath);
-            }
-
-            var importer = (TextureImporter)AssetImporter.GetAtPath(NormalMapPath);
-            if (importer.textureType != TextureImporterType.NormalMap || importer.wrapMode != TextureWrapMode.Repeat)
-            {
-                importer.textureType = TextureImporterType.NormalMap;
-                importer.wrapMode = TextureWrapMode.Repeat;
-                importer.mipmapEnabled = true;
-                importer.filterMode = FilterMode.Trilinear;
-                importer.anisoLevel = 4;
-                importer.SaveAndReimport();
-            }
-
-            return AssetDatabase.LoadAssetAtPath<Texture2D>(NormalMapPath);
-        }
-
-        private static Material EnsureWaterMaterial(Texture2D normalMap)
+        private static Material EnsureWaterMaterial()
         {
             var mat = AssetDatabase.LoadAssetAtPath<Material>(WaterMaterialPath);
             if (mat == null)
@@ -243,7 +159,6 @@ namespace Battleships.Visuals.EditorTools
                 AssetDatabase.CreateAsset(mat, WaterMaterialPath);
             }
 
-            mat.SetTexture("_NormalMap", normalMap);
             mat.SetColor("_SkyHorizonColor", HorizonColor);
             mat.SetColor("_SkyZenithColor", ZenithColor);
             EditorUtility.SetDirty(mat);
@@ -288,8 +203,21 @@ namespace Battleships.Visuals.EditorTools
         public static void ScreenshotFromMenu()
         {
             string dir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Zrzuty"));
+            if (ScreenshotWithSaveCheck(EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo, dir))
+            {
+                EditorUtility.RevealInFinder(dir);
+            }
+        }
+
+        /// <summary>
+        /// Zrzut otwiera Game.unity, więc najpierw pyta o zapisanie zmian w otwartych scenach.
+        /// Po "Anuluj" nic nie robi i zwraca false – otwarte sceny i niezapisane zmiany zostają.
+        /// </summary>
+        internal static bool ScreenshotWithSaveCheck(Func<bool> saveScenesIfUserWantsTo, string dir)
+        {
+            if (!saveScenesIfUserWantsTo()) return false;
             RenderScreenshots(dir, withPreviewBoards: true);
-            EditorUtility.RevealInFinder(dir);
+            return true;
         }
 
         /// <summary>
@@ -308,20 +236,47 @@ namespace Battleships.Visuals.EditorTools
 
         private static void RenderScreenshots(string dir, bool withPreviewBoards)
         {
+            // Zapamiętane sceny, żeby po zrzucie wrócić do tego, co było otwarte.
+            SceneSetup[] previousSetup = EditorSceneManager.GetSceneManagerSetup();
             EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
             Directory.CreateDirectory(dir);
+            GameObject preview = null;
 
-            // Tymczasowe plansze i statki (tylko do zrzutu, scena nie jest zapisywana).
-            GameObject preview = withPreviewBoards ? CreatePreviewBoards() : null;
+            try
+            {
+                // Tymczasowe plansze i statki (tylko do zrzutu, scena nie jest zapisywana).
+                preview = withPreviewBoards ? CreatePreviewBoards() : null;
 
-            var cam = Camera.main;
-            var rig = cam.GetComponent<BoardCameraRig>();
-            Render(cam, rig, 1920, 1080, Path.Combine(dir, "game_16x9.png"));
-            Render(cam, rig, 1600, 1200, Path.Combine(dir, "game_4x3.png"));
-            Render(cam, rig, 2560, 1080, Path.Combine(dir, "game_21x9.png"));
+                var cam = Camera.main;
+                var rig = cam.GetComponent<BoardCameraRig>();
+                Render(cam, rig, 1920, 1080, Path.Combine(dir, "game_16x9.png"));
+                Render(cam, rig, 1600, 1200, Path.Combine(dir, "game_4x3.png"));
+                Render(cam, rig, 2560, 1080, Path.Combine(dir, "game_21x9.png"));
+                Debug.Log("[E-1] Zrzuty zapisane w " + dir);
+            }
+            finally
+            {
+                if (preview != null) UnityEngine.Object.DestroyImmediate(preview);
+                RestoreScenes(previousSetup);
+            }
+        }
 
-            if (preview != null) UnityEngine.Object.DestroyImmediate(preview);
-            Debug.Log("[E-1] Zrzuty zapisane w " + dir);
+        /// <summary>
+        /// Przywraca wcześniej otwarte sceny (wczytane z dysku). Jeśli była wśród nich
+        /// scena bez zapisanego pliku, nie da się jej odtworzyć – wtedy zostaje czysta
+        /// Game.unity wczytana z dysku, bez atrap plansz.
+        /// </summary>
+        private static void RestoreScenes(SceneSetup[] setup)
+        {
+            bool restorable = setup.Length > 0 && Array.TrueForAll(setup, s => !string.IsNullOrEmpty(s.path));
+            if (restorable)
+            {
+                EditorSceneManager.RestoreSceneManagerSetup(setup);
+            }
+            else
+            {
+                EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            }
         }
 
         // ------------------------------------------------------------------------
@@ -351,7 +306,12 @@ namespace Battleships.Visuals.EditorTools
             GameObject preview = CreatePreviewBoards();
             var cam = Camera.main;
             var rig = cam.GetComponent<BoardCameraRig>();
+#if UNITY_2022_2_OR_NEWER
+            var drift = UnityEngine.Object.FindAnyObjectByType<SunDrift>();
+#else
+            // Unity 2021.2 nie ma jeszcze FindAnyObjectByType (w Unity 6 FindObjectOfType jest przestarzałe).
             var drift = UnityEngine.Object.FindObjectOfType<SunDrift>();
+#endif
 
             int frame = 0;
             double next = EditorApplication.timeSinceStartup + 0.5;

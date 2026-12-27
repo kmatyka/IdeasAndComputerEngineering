@@ -20,14 +20,14 @@ Shader "ICE/Visuals/Water"
         _NormalTiling2 ("Skala zmarszczek 2", Float) = 0.19
         _NormalStrength ("Siła zmarszczek", Range(0, 2)) = 0.35
         _DetailFadeDistance ("Wygaszanie zmarszczek z odległością (m)", Float) = 70
-        _NormalSpeed ("Ruch zmarszczek (xy, zw)", Vector) = (0.020, 0.013, -0.012, 0.022)
+        _NormalSpeed ("Ruch zmarszczek (xy, zw)", Vector) = (0.0115, 0.0075, -0.0069, 0.01265)
 
         [Header(Fale)]
         _WaveA ("Fala A (kierunek xy, stromość, długość)", Vector) = (1.0, 0.35, 0.10, 18)
         _WaveB ("Fala B", Vector) = (0.4, 1.0, 0.08, 11)
         _WaveC ("Fala C", Vector) = (-0.7, 0.6, 0.06, 7)
         _WaveD ("Fala D", Vector) = (0.2, -1.0, 0.05, 4.5)
-        _WaveSpeed ("Prędkość fal", Float) = 0.6
+        _WaveSpeed ("Prędkość fal", Float) = 0.345
         _CalmArea ("Spokojna strefa (środek xz, pół-rozmiar xz)", Vector) = (0, 0, 13, 6.5)
         _CalmFalloff ("Szerokość przejścia strefy", Float) = 8
         _CalmStrength ("Wyciszenie fal w strefie", Range(0, 1)) = 0.75

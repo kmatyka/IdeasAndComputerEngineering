@@ -27,12 +27,26 @@ namespace Battleships.Visuals
         [Tooltip("Zapas granic siatki na wysokość fal (żeby kamera nie odrzucała falującej wody).")]
         [SerializeField] private float boundsPadding = 3f;
 
+        private static readonly int NormalMapId = Shader.PropertyToID("_NormalMap");
+
         private Mesh mesh;
         private bool needsRebuild;
 
         private void OnEnable()
         {
             Rebuild();
+            ApplyNormalMap();
+        }
+
+        // Tekstura zmarszczek jest generowana w kodzie (WaterNormalMap) i podawana
+        // rendererowi przez MaterialPropertyBlock – bez zmieniania pliku materiału.
+        private void ApplyNormalMap()
+        {
+            var meshRenderer = GetComponent<MeshRenderer>();
+            var block = new MaterialPropertyBlock();
+            meshRenderer.GetPropertyBlock(block);
+            block.SetTexture(NormalMapId, WaterNormalMap.Get());
+            meshRenderer.SetPropertyBlock(block);
         }
 
         private void OnDisable()
