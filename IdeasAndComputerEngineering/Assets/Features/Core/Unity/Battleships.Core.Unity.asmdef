@@ -1,0 +1,4 @@
+{
+    "name": "Battleships.Core.Unity",
+    "references": ["Battleships.Core"]
+}
