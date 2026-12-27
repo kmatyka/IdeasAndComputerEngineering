@@ -134,13 +134,13 @@ Statusy: `do zrobienia` · `w trakcie` · `do weryfikacji` · `zrobione`
 ### A-3 · Maszyna stanów gry
 - **Osoba:** Adi
 - **Tydzień:** 3 (do 10.01.2027)
-- **Status:** do zrobienia
+- **Status:** do weryfikacji
 - **Branch:** feature/adi-maszyna-stanow
 - **Zależności:** A-2
 - **Atrapa:** nie dotyczy
 - **Zakres:** `GameManager` (logika w czystym C# plus cienki MonoBehaviour) ze stanami Setup → PlayerTurn → EnemyTurn → GameOver. Zdarzenia: `OnShotFired`, `OnTurnChanged`, `OnGameOver`, `OnShipSunk`. Zasada: trafienie nie daje dodatkowego ruchu (ustalcie wspólnie, wpiszcie w README).
 - **Gotowe gdy:** Stany zmieniają się poprawnie, a pozostałe moduły mogą podpiąć się pod zdarzenia. Testy przejść między stanami.
-- **PR / data:** —
+- **PR / data:** 27.12.2026
 - **Uwagi z review:** —
 
 ### A-4 · Integracja pętli gry end-to-end

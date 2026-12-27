@@ -11,6 +11,20 @@ namespace Battleships.Core
 
         private readonly Cell[,] cells = new Cell[Size, Size];
         private readonly List<Ship> ships = new List<Ship>();
+        private bool placementLocked;
+
+        internal bool HasCompleteFleet()
+        {
+            var remaining = new List<int>(FleetLengths);
+            foreach (Ship ship in ships)
+            {
+                if (!remaining.Remove(ship.Length))
+                    return false;
+            }
+            return remaining.Count == 0;
+        }
+
+        internal void LockPlacement() => placementLocked = true;
 
         public IBoardView OpponentView { get; }
         public bool AllShipsSunk => ships.Count > 0 && ships.TrueForAll(ship => ship.IsSunk);
@@ -23,7 +37,7 @@ namespace Battleships.Core
                     cells[column, row] = new Cell();
         }
 
-        private static bool Contains(Coord position) =>
+        internal static bool Contains(Coord position) =>
             position.Column >= 0 && position.Column < Size &&
             position.Row >= 0 && position.Row < Size;
 
@@ -69,7 +83,7 @@ namespace Battleships.Core
 
         public bool TryPlaceShip(Ship ship, Coord start, Orientation orientation)
         {
-            if (ship == null || ship.Positions.Count != 0 || !Contains(start))
+            if (placementLocked || ship == null || ship.Positions.Count != 0 || !Contains(start))
                 return false;
 
             bool horizontal = orientation == Orientation.Horizontal;
