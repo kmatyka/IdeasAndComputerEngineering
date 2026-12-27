@@ -1,0 +1,10 @@
+{
+    "name": "Battleships.Visuals.Editor",
+    "rootNamespace": "Battleships.Visuals.EditorTools",
+    "references": [
+        "Battleships.Visuals"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ]
+}
